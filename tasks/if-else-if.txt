@@ -1,17 +1,27 @@
-INSTRUKCJA:
+## Warunki: wynik logowania w środowisku testowym
 
-Zdefiniuj trzy zmienne: USERNAME, PASSWORD (oba typu string) oraz RESULT_MESSAGE (zainicjuj pustym ciągiem znaków).
+Zasymuluj wybór komunikatu formularza logowania na podstawie fikcyjnych danych. Nie łącz tego ćwiczenia z prawdziwym systemem ani prawdziwymi poświadczeniami.
 
-1. Użyj zmiennych USERNAME i PASSWORD do testowania (np. ustawiając je na "testuser" i "securepass").
+Zdefiniuj zmienne `USERNAME` i `PASSWORD` typu `string` oraz `RESULT_MESSAGE` typu `string`, początkowo ustawione na pusty tekst.
 
-2. Napisz instrukcję if...else if...else do sprawdzenia warunków i przypisania odpowiedniego komunikatu do zmiennej RESULT_MESSAGE.
+Użyj instrukcji `if...else if...else`:
 
-3. Warunki:
+1. Jeśli `USERNAME` **lub** `PASSWORD` jest pusty, ustaw `RESULT_MESSAGE` na `Error: Both fields are required.`. Użyj `||`.
+2. W przeciwnym razie, jeśli `USERNAME` jest równy `demo-user` **i** `PASSWORD` jest równy `demo-pass`, ustaw `RESULT_MESSAGE` na `Login successful. Redirecting...`. Użyj `&&`.
+3. W każdym innym przypadku ustaw `RESULT_MESSAGE` na `Error: Invalid credentials.`.
 
-- Jeśli USERNAME jest pusty LUB PASSWORD jest pusty, przypisz do RESULT_MESSAGE: "Error: Both fields are required.". Użyj operatora logicznego OR (||).
+Wypisz `RESULT_MESSAGE`, ale nigdy nie wypisuj hasła.
 
-- Jeśli USERNAME jest równy "admin" ORAZ PASSWORD jest równy "12345", przypisz: "Login successful. Redirecting...". Użyj operatora logicznego AND (&&).
+### Sprawdź różne przypadki
 
-- W każdym innym przypadku przypisz: "Error: Invalid credentials.".
+Uruchom rozwiązanie co najmniej dla trzech zestawów danych:
 
-4. Wypisz ostateczną wartość RESULT_MESSAGE w konsoli.
+| USERNAME | PASSWORD | Oczekiwany komunikat |
+|---|---|---|
+| pusty tekst | dowolny niepusty tekst | `Error: Both fields are required.` |
+| `demo-user` | `demo-pass` | `Login successful. Redirecting...` |
+| `demo-user` | `wrong-pass` | `Error: Invalid credentials.` |
+
+### Wyzwanie dodatkowe
+
+Zastanów się, czy tekst zawierający same spacje powinien być traktowany jak puste pole. Jeśli tak, sprawdź zachowanie `trim()` i uzasadnij, gdzie w przepływie walidacji go użyć.

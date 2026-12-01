@@ -1,29 +1,37 @@
-Stwórz dwie funkcje, które pomogą symulować proste operacje matematyczne często używane w testach do walidacji danych (np. obliczanie różnicy, czy sumy).
+## Funkcje: sprawdzenie minimalnego salda
 
-1. Funkcja Klasyczna: Zadeklaruj klasyczną funkcję o nazwie calculateDifference.
+W fikcyjnym środowisku testowym sprawdzamy, czy dostępne saldo spełnia wymagane minimum. To sprawdzenie progu, a nie porównanie dwóch wartości na równość.
 
-    - Musi przyjmować dwa parametry: actualValue i expectedValue (oba typu number).
+### 1. Funkcja klasyczna
 
-    - Musi zwracać typ number.
+Zadeklaruj funkcję `calculateDifference`:
 
-    - Zwracać różnicę między wartościami: actualValue - expectedValue.
+- przyjmuje `actualValue` i `expectedValue` typu `number`;
+- zwraca `number`;
+- oblicza `actualValue - expectedValue`.
 
-2. Funkcja Strzałkowa: Zadeklaruj funkcję strzałkową o nazwie checkIfNegative.
+W tym zadaniu `actualValue` oznacza dostępne saldo, a `expectedValue` — minimalne wymagane saldo.
 
-    - Musi przyjmować jeden parametr: result (typu number).
+### 2. Funkcja strzałkowa
 
-    - Musi zwracać typ boolean.
+Zadeklaruj `checkIfNegative`:
 
-    - Użyj skróconej składni (implicit return) do zwrócenia true, jeśli result jest mniejsze niż 0, w przeciwnym razie false.
+- przyjmuje parametr `result` typu `number`;
+- zwraca `boolean`;
+- używa skróconej składni (implicit return);
+- zwraca `true`, gdy `result` jest mniejszy niż zero.
 
-Następnie, użyj obu funkcji i instrukcji warunkowej do wyświetlenia wyniku.
+### 3. Użyj funkcji
 
-Kroki do Wykonania:
+1. Zdefiniuj `ACTUAL_VALUE = 15` i `EXPECTED_VALUE = 10`.
+2. Oblicz różnicę i przypisz ją do `difference`.
+3. Sprawdź, czy różnica jest ujemna, i przypisz wynik do `isNegative`.
+4. Wypisz czytelny komunikat:
+   - gdy `isNegative` jest `false`: `PASS: available balance meets the minimum.`
+   - gdy `isNegative` jest `true`: `FAIL: available balance is below the minimum.`
 
-1. Zdefiniuj stałe dla testowanych wartości: ACTUAL (15) i EXPECTED (10).
+Przy wartościach 15 i 10 różnica wynosi 5, więc wynik to `PASS`.
 
-2. Wywołaj calculateDifference i przypisz wynik do zmiennej diff.
+### Wyzwanie dodatkowe
 
-3. Wywołaj checkIfNegative z użyciem diff i przypisz wynik do zmiennej isNegative.
-
-4. Wypisz w konsoli, czy test "przeszedł" czy "nie przeszedł", zakładając, że test przechodzi, jeśli różnica nie jest ujemna.
+Zmień dane na 10 i 10, a potem na 8 i 10. Opisz, dlaczego wynik dla równego salda przechodzi, a dla salda 8 nie przechodzi. Nie interpretuj tego ćwiczenia jako ogólnej asercji równości — sprawdzamy tu spełnienie minimum.

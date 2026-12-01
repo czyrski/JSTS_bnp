@@ -1,5 +1,19 @@
-Zdefiniuj klasę o nazwie Lamp. Będzie miała atrybut typu string o nazwie color oraz atrybut typu boolean o nazwie on, który będzie określał, czy lampa jest włączona. Zdefiniuj konstruktor klasy z parametrem color i ustaw wartość on na false podczas inicjalizacji.
+## Klasa: karta testowa
 
-Nadaj lampie metodę instancyjną o nazwie toggle_switch, która będzie przełączała wartość atrybutu on.
+Utwórz klasę `TestCard`, która modeluje wyłącznie stan fikcyjnej karty w ćwiczeniu. Nie łączy się ona z bankiem ani nie wykonuje prawdziwych operacji.
 
-Zdefiniuj także inną metodę instancyjną o nazwie state, która zwróci "The lamp is on." jeśli lampa jest włączona, a "The lamp is off." w przeciwnym razie.
+Klasa powinna zawierać:
+
+- właściwość `cardAlias` typu `string`;
+- właściwość `isActive` typu `boolean`;
+- konstruktor przyjmujący alias karty i ustawiający `isActive` początkowo na `false`;
+- metodę instancyjną `toggleActivation()`, która przełącza `isActive`;
+- metodę instancyjną `getStatus(): string`, która zwraca `The card is active.` albo `The card is inactive.` zależnie od stanu.
+
+Utwórz instancję z aliasem `training-card-01`, a następnie:
+
+1. wypisz jej stan początkowy;
+2. wywołaj `toggleActivation()` i wypisz stan;
+3. wywołaj `toggleActivation()` ponownie i wypisz stan.
+
+Oczekiwane stany to kolejno: inactive, active, inactive. Nazwy metod zapisuj w konwencji camelCase.

@@ -1,21 +1,24 @@
-Celem zadania jest wymuszenie użycia Interfejsu do stworzenia kontraktu dla obiektu konfiguracji, który określa, jakiego typu dane są wymagane przez daną część testu.
+## Interfejs: konfiguracja testów webowych
 
-1. Stwórz Interfejs: Zdefiniuj interfejs o nazwie TestConfig, który musi zawierać następujące właściwości, typowe dla konfiguracji środowiska testowego:
+Zdefiniuj interfejs `TestConfig`, który opisuje konfigurację fikcyjnego środowiska szkoleniowego:
 
-    - baseUrl: typu string (wymagany)
+- `baseUrl: string` — wymagane;
+- `timeoutMs: number` — wymagane;
+- `headlessMode: boolean` — wymagane;
+- `apiKey?: string` — opcjonalne.
 
-    - timeoutMs: typu number (wymagany)
+Zadeklaruj `trainingConfig` typu `TestConfig`. Użyj adresu zarezerwowanego do przykładów, np. `https://banking.example.test`, ustaw timeout na `8000` ms i `headlessMode` na `true`. Pomiń `apiKey`; nie wpisuj do kodu prawdziwych kluczy ani sekretów.
 
-    - headlessMode: typu boolean (wymagany)
+Wypisz `baseUrl` i `timeoutMs` za pomocą template stringów, np. `` `Timeout: ${trainingConfig.timeoutMs}ms` ``.
 
-    - apiKey: typu string (opcjonalny, użyj ?)
+Następnie wybierz profil uruchomienia:
 
-2. Stwórz Obiekt Konfiguracji: Zadeklaruj stałą o nazwie prodConfig i przypisz jej typ TestConfig. Przypisz jej wartości, pamiętając, że nie musisz podawać wartości dla opcjonalnego apiKey.
+1. Jeśli `baseUrl` jest pusty albo `timeoutMs` jest mniejszy lub równy zero, wypisz `Configuration is invalid.`.
+2. W przeciwnym razie, jeśli `headlessMode` jest `true` i `timeoutMs` jest większy niż `5000`, wypisz `Selected profile: long-headless.`.
+3. W przeciwnym razie wypisz `Selected profile: quick.`.
 
-3. Wypisz do konsoli kluczowe wartości dla weryfikacji: baseUrl i timeout. Użyj ` (backtick) by osadzić zmienną w stringu za pomocą składni ${}
+Sprawdź też, że pominięcie opcjonalnego `apiKey` nie powoduje błędu typów.
 
-4. Weryfikacja Logiki (Warunki): Użyj instrukcji warunkowej if/else do sprawdzenia logiki:
+### Wyzwanie dodatkowe
 
-    - Jeśli prodConfig.headlessMode jest ustawiony na true ORAZ prodConfig.timeoutMs jest większy niż 5000, wypisz: "Running long-headless test: Configuration is valid.".
-
-    - W przeciwnym razie wypisz: "Running quick test: Configuration is valid.".
+Utwórz obiekt z brakującym wymaganym `timeoutMs` i sprawdź komunikat TypeScript. Nie uruchamiaj testów pod adresem produkcyjnym.

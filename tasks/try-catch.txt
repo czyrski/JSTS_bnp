@@ -1,19 +1,25 @@
-1. Zdefiniuj stałą TARGET_SELECTOR (np. "#missing-btn").
+## Obsługa oczekiwanego błędu
 
-2. Zaimplementuj i wywołaj try...catch dla kodu, który może się nie udać.
+W tym ćwiczeniu symulujemy próbę kliknięcia nieistniejącego przycisku w fikcyjnym teście webowym. Zadanie sprawdza, czy potrafisz rozpoznać oczekiwany błąd — nie tylko go wypisać.
 
-3. W bloku try, wywołaj funkcję simulateClick(TARGET_SELECTOR).
+Użyj poniższej funkcji pomocniczej:
 
-4. W bloku catch, przechwyć błąd i wypisz jego komunikat, np.: "Caught an error: [komunikat błędu]".
-
-5. Użyj bloku finally, aby wypisać komunikat "Action finished. Continuing test execution."
-
-
-
-// Helper function to simulate a browser action that might fail (Must be provided by instructor)
+```ts
 function simulateClick(selector: string): void {
-    if (selector === "#missing-btn") {
+    if (selector === "#missing-confirm-button") {
         throw new Error(`Element with selector ${selector} was not found.`);
     }
     console.log(`Element clicked successfully: ${selector}`);
 }
+```
+
+1. Zdefiniuj `TARGET_SELECTOR` o wartości `#missing-confirm-button`.
+2. W bloku `try` wywołaj `simulateClick(TARGET_SELECTOR)`.
+3. W bloku `catch` obsłuż wartość typu `unknown`. Jeśli jest instancją `Error`, wypisz jej komunikat i sprawdź, czy zawiera `TARGET_SELECTOR`. Nie wypisuj sekretów ani danych użytkownika.
+4. Jeśli błąd ma inny typ, rzuć go dalej — nie ukrywaj nieoczekiwanych awarii.
+5. Użyj `finally`, aby zawsze wypisać `Action finished. Continuing test execution.`.
+6. Po bloku `try/catch/finally` zgłoś błąd, jeśli oczekiwany błąd nie wystąpił. W przeciwnym razie wypisz `PASS: expected error was observed.`.
+
+Zmień `TARGET_SELECTOR` na `#confirm-transfer` i ponownie uruchom kod. Tym razem akcja się powiedzie, więc program powinien wykryć, że oczekiwany błąd nie wystąpił.
+
+**Ważne:** w prawdziwym teście brak wymaganego przycisku zwykle powinien nie zaliczyć testu. Tutaj zaliczamy ćwiczenie tylko wtedy, gdy program poprawnie wykryje dokładnie oczekiwany błąd.
