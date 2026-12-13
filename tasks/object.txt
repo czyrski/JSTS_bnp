@@ -1,24 +1,52 @@
-## Interfejs: konfiguracja testów webowych
+INTERFEJS: KONFIGURACJA TESTÓW WEBOWYCH
 
-Zdefiniuj interfejs `TestConfig`, który opisuje konfigurację fikcyjnego środowiska szkoleniowego:
+Cel: poćwiczyć interfejs TypeScript i tworzenie obiektu, który spełnia opisany kontrakt.
 
-- `baseUrl: string` — wymagane;
-- `timeoutMs: number` — wymagane;
-- `headlessMode: boolean` — wymagane;
-- `apiKey?: string` — opcjonalne.
+KROK 1: ZDEFINIUJ INTERFEJS
 
-Zadeklaruj `trainingConfig` typu `TestConfig`. Użyj adresu zarezerwowanego do przykładów, np. `https://banking.example.test`, ustaw timeout na `8000` ms i `headlessMode` na `true`. Pomiń `apiKey`; nie wpisuj do kodu prawdziwych kluczy ani sekretów.
+Utwórz plik TypeScript o nazwie object.ts. Zdefiniuj w nim interfejs TestConfig z właściwościami:
 
-Wypisz `baseUrl` i `timeoutMs` za pomocą template stringów, np. `` `Timeout: ${trainingConfig.timeoutMs}ms` ``.
+Właściwość 1: baseUrl typu string — wymagana.
+Właściwość 2: timeoutMs typu number — wymagana.
+Właściwość 3: headlessMode typu boolean — wymagana.
+Właściwość 4: apiKey typu string — opcjonalna. Po nazwie dodaj znak ?.
 
-Następnie wybierz profil uruchomienia:
+Właściwość wymagana musi być podana przy tworzeniu obiektu. Właściwość opcjonalną można pominąć.
 
-1. Jeśli `baseUrl` jest pusty albo `timeoutMs` jest mniejszy lub równy zero, wypisz `Configuration is invalid.`.
-2. W przeciwnym razie, jeśli `headlessMode` jest `true` i `timeoutMs` jest większy niż `5000`, wypisz `Selected profile: long-headless.`.
-3. W przeciwnym razie wypisz `Selected profile: quick.`.
+KROK 2: UTWÓRZ OBIEKT KONFIGURACJI
 
-Sprawdź też, że pominięcie opcjonalnego `apiKey` nie powoduje błędu typów.
+Utwórz stałą trainingConfig i nadaj jej typ TestConfig. Ustaw:
 
-### Wyzwanie dodatkowe
+baseUrl ustaw na 'https://banking.example.test'.
+timeoutMs ustaw na 8000.
+headlessMode ustaw na true.
+Pomiń apiKey.
 
-Utwórz obiekt z brakującym wymaganym `timeoutMs` i sprawdź komunikat TypeScript. Nie uruchamiaj testów pod adresem produkcyjnym.
+Nie wpisuj prawdziwego klucza API ani danych dostępowych.
+
+KROK 3: WYPISZ WARTOŚCI
+
+Użyj console.log(...) i template stringów — tekstów otoczonych znakiem odwrotnego apostrofu. Wstaw wartość zmiennej do tekstu przez ${...}. Wypisz:
+
+Wartość 1: adres z trainingConfig.baseUrl.
+Wartość 2: limit czasu z trainingConfig.timeoutMs, wraz z tekstem ms.
+
+Przykład linii kodu:
+
+    console.log(`Timeout: ${trainingConfig.timeoutMs}ms`);
+
+Oczekiwany tekst wypisany dla timeoutu to 'Timeout: 8000ms'.
+
+KROK 4: WYBIERZ I WYPISZ PROFIL
+
+Napisz instrukcję if...else if...else:
+
+1. Jeśli baseUrl jest pustym tekstem lub timeoutMs jest mniejszy albo równy 0, użyj console.log(...), aby wypisać 'Configuration is invalid.'.
+2. W przeciwnym razie, jeśli headlessMode ma wartość true i timeoutMs jest większy niż 5000, wypisz 'Selected profile: long-headless.'.
+3. W pozostałych przypadkach wypisz 'Selected profile: quick.'.
+
+Przy podanych wyżej wartościach oczekiwany profil to 'Selected profile: long-headless.'.
+
+WYZWANIE DODATKOWE
+
+Utwórz drugi obiekt typu TestConfig, ale pomiń wymaganą właściwość timeoutMs. Sprawdź, jaki błąd TypeScript pokazuje w edytorze. Następnie popraw obiekt, aby zniknął błąd.
