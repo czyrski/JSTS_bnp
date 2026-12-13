@@ -1,12 +1,12 @@
-OBSŁUGA OCZEKIWANEGO BŁĘDU
+TRY...CATCH...FINALLY: OBSŁUGA BŁĘDU
 
-Cel: poćwiczyć try, catch, finally oraz sprawdzanie, czy wystąpił oczekiwany błąd.
+Cel: poćwiczyć bloki try, catch i finally.
 
-W tym ćwiczeniu symulujemy kliknięcie przycisku na stronie. Nie używamy prawdziwej przeglądarki — funkcję, która symuluje kliknięcie, dostajesz poniżej.
+W tym ćwiczeniu symulujemy kliknięcie przycisku. Nie używamy prawdziwej przeglądarki — funkcję symulującą kliknięcie dostajesz poniżej.
 
 KROK 1: SKOPIUJ FUNKCJĘ POMOCNICZĄ
 
-Utwórz plik TypeScript o nazwie try-catch.ts i umieść w nim tę funkcję. Nie musisz jeszcze zmieniać jej kodu:
+Utwórz plik TypeScript o nazwie try-catch.ts i umieść w nim tę funkcję. Nie zmieniaj jej kodu:
 
     function simulateClick(selector: string): void {
         if (selector === '#missing-confirm-button') {
@@ -15,40 +15,27 @@ Utwórz plik TypeScript o nazwie try-catch.ts i umieść w nim tę funkcję. Nie
         console.log('Element clicked successfully: ' + selector);
     }
 
-Funkcja zgłasza błąd, gdy otrzyma selektor '#missing-confirm-button'. Dla innego selektora wypisuje informację, że kliknięcie się udało.
+Funkcja zgłasza błąd, jeśli otrzyma selektor '#missing-confirm-button'. Dla każdego innego selektora wypisuje informację o udanym kliknięciu.
 
 KROK 2: PRZYGOTUJ SELEKTOR
 
 Utwórz stałą TARGET_SELECTOR typu string i ustaw jej wartość na '#missing-confirm-button'.
 
-KROK 3: OBSŁUŻ KLIKNIĘCIE
+KROK 3: NAPISZ TRY, CATCH I FINALLY
 
 1. W bloku try wywołaj simulateClick(TARGET_SELECTOR).
-2. Dodaj blok catch. W nim parametr błędu traktuj jako unknown — nie zakładaj z góry, że każdy przechwycony błąd jest obiektem Error.
-3. Sprawdź warunkiem if, czy przechwycona wartość jest instancją Error. Użyj wyrażenia error instanceof Error.
-4. Przed blokiem try utwórz zmienną expectedErrorObserved typu boolean o początkowej wartości false.
-5. Jeśli error jest instancją Error, użyj console.error(...), aby wypisać error.message. Następnie sprawdź metodą includes(...), czy komunikat zawiera TARGET_SELECTOR. Jeśli zawiera, ustaw expectedErrorObserved na true.
-6. Jeśli przechwycona wartość nie jest instancją Error albo komunikat nie zawiera oczekiwanego selektora, rzuć błąd ponownie przez throw error;. W ten sposób nie ukryjesz nieoczekiwanej awarii.
-7. Dodaj blok finally. Umieść w nim linię:
+2. Dodaj blok catch z parametrem error. W bloku catch użyj console.log('Caught an error: ' + String(error));, aby wypisać komunikat błędu. String(error) zamienia przechwycony błąd na tekst — nie musisz sprawdzać jego typu.
+3. Dodaj blok finally. Wewnątrz niego użyj console.log(...), aby wypisać dokładnie tekst 'Action finished. Continuing test execution.'.
 
-       console.log('Action finished. Continuing test execution.');
+Blok catch wykona się, gdy kod w try zgłosi błąd. Blok finally wykona się po try i catch, niezależnie od tego, czy błąd wystąpił.
 
-   Ten komunikat ma się pojawić niezależnie od tego, czy wystąpił błąd.
-8. Po blokach try...catch...finally sprawdź expectedErrorObserved. Jeśli ma wartość true, użyj console.log(...), aby wypisać 'PASS: expected error was observed.'. Jeśli nadal ma wartość false, zgłoś nowy błąd przez throw new Error(...).
+SPRAWDŹ PROGRAM
 
-SPRAWDŹ DWA PRZYPADKI
+Uruchom program z TARGET_SELECTOR ustawionym na '#missing-confirm-button'.
 
-Przypadek 1 — oczekiwany błąd:
+Konsola powinna pokazać:
 
-1. Ustaw TARGET_SELECTOR na '#missing-confirm-button'.
-2. Uruchom program.
-3. Sprawdź, że program wypisał komunikat błędu, komunikat z bloku finally i na końcu 'PASS: expected error was observed.'.
+1. Tekst 'Caught an error: Error: Element with selector #missing-confirm-button was not found.'.
+2. 'Action finished. Continuing test execution.'
 
-Przypadek 2 — oczekiwany błąd nie występuje:
-
-1. Zmień TARGET_SELECTOR na '#confirm-transfer'.
-2. Uruchom program ponownie.
-3. Funkcja pomocnicza nie zgłosi błędu i wypisze 'Element clicked successfully: #confirm-transfer'.
-4. Zmienna expectedErrorObserved pozostanie false. Po wykonaniu bloku finally program zgłosi nowy błąd, bo oczekiwany błąd nie wystąpił. To zachowanie jest prawidłowe dla tego sprawdzenia.
-
-Ważne: w prawdziwym teście brak wymaganego przycisku zwykle oznacza niepowodzenie testu. Tutaj celowo ćwiczymy scenariusz, w którym konkretny błąd jest oczekiwany.
+Nie dodawaj dodatkowego komunikatu po blokach try, catch i finally.

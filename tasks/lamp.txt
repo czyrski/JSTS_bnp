@@ -1,26 +1,26 @@
-KLASA: KARTA TESTOWA
+KLASA: LAMPA
 
-Cel: poćwiczyć klasę, konstruktor, właściwości, metody i tworzenie obiektu.
+Utwórz plik TypeScript o nazwie lamp.ts. Zdefiniuj w nim klasę 'Lamp':
 
-Utwórz plik TypeScript o nazwie lamp.ts. W tym pliku zdefiniuj klasę TestCard:
+1. Dodaj właściwość 'color' typu 'string', która przechowuje kolor lampy.
+2. Dodaj właściwość 'on' typu 'boolean', która określa, czy lampa jest włączona.
+3. Dodaj konstruktor, który przyjmuje kolor lampy. Podczas tworzenia lampy zapisz podany kolor we właściwości 'color' i ustaw 'on' na false.
+4. Dodaj metodę 'toggleSwitch' (toggleSwitch(): void). Ma ona zmieniać stan lampy: z wyłączonej na włączoną lub z włączonej na wyłączoną.
+5. Dodaj metodę 'getState' (getState(): string). Ma ona zwracać 'The lamp is on.', gdy lampa jest włączona, albo 'The lamp is off.', gdy jest wyłączona.
 
-1. Dodaj właściwość cardAlias typu string. Będzie przechowywać nazwę karty.
-2. Dodaj właściwość isActive typu boolean. Będzie przechowywać informację, czy karta jest aktywna.
-3. Dodaj konstruktor, który przyjmuje alias karty i zapisuje go w cardAlias. Przy tworzeniu karty ustaw isActive na false.
-4. Dodaj metodę toggleActivation(): void. Ma ona przełączać isActive: jeśli było false, zmienia na true; jeśli było true, zmienia na false.
-5. Dodaj metodę getStatus(): string. Ma zwracać tekst 'The card is active.', gdy karta jest aktywna, a tekst 'The card is inactive.', gdy nie jest aktywna.
+UTWÓRZ LAMPĘ I SPRAWDŹ JEJ STAN
 
-UTWÓRZ OBIEKT I SPRAWDŹ JEGO STAN
-
-1. Utwórz obiekt o nazwie testCard, używając new TestCard('training-card-01').
-2. Wpisz console.log(testCard.getStatus());, aby wypisać stan początkowy.
-3. Wywołaj testCard.toggleActivation();, a następnie ponownie wypisz stan przez console.log(testCard.getStatus());.
-4. Wywołaj testCard.toggleActivation(); jeszcze raz i ponownie wypisz stan.
+1. Utwórz lampę, używając new Lamp('blue').
+2. Wypisz jej kolor za pomocą console.log(lamp.color);.
+3. Wypisz jej stan za pomocą console.log(lamp.getState());.
+4. Wywołaj lamp.toggleSwitch();, a następnie ponownie wypisz jej stan.
+5. Wywołaj lamp.toggleSwitch(); jeszcze raz i ponownie wypisz jej stan.
 
 Konsola powinna pokazać kolejno:
 
-'The card is inactive.'
-'The card is active.'
-'The card is inactive.'
+'blue'
+'The lamp is off.'
+'The lamp is on.'
+'The lamp is off.'
 
-Nazwy metod zapisuj w konwencji camelCase, tak jak toggleActivation.
+Nazwy metod zapisuj w konwencji 'camelCase', tak jak 'toggleSwitch'.
