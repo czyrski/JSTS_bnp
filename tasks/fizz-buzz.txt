@@ -29,8 +29,28 @@ Wskazówka: sprawdź warunek dla FizzBuzz jako pierwszy. Liczba 15 dzieli się z
 
 WYZWANIE DODATKOWE
 
-1. Zapisuj wyniki w tablicy results, zamiast od razu wypisywać je w pętli.
-2. Po zakończeniu pętli użyj console.log(...) do wypisania każdego wyniku, po jednym wierszu.
-3. Policz, ile razy w tablicy występuje tekst 'FizzBuzz', i użyj console.log(...), aby wypisać tę liczbę.
+W tym wariancie najpierw zbierasz wyniki do tablicy, a dopiero po zakończeniu pętli je wypisujesz.
 
-Oczekiwana liczba wystąpień FizzBuzz to 6.
+1. Przed pętlą utwórz pustą tablicę tekstów:
+
+       const results: string[] = [];
+
+   Nawiasy [] oznaczają pustą tablicę. Zapis string[] mówi, że tablica będzie przechowywać teksty.
+2. W każdym miejscu, w którym podstawowe zadanie wypisuje wynik przez console.log(...), zamiast tego dodaj wynik do tablicy przez results.push(...). Metoda push dodaje podaną wartość na koniec tablicy.
+
+   W poniższych przykładach zmienna pętli nazywa się number. Jeśli użyłeś innej nazwy, na przykład i, w ostatnim wierszu użyj swojej nazwy zamiast number.
+
+   W każdym warunku dodaj właściwy tekst lub liczbę do tablicy:
+
+       results.push('FizzBuzz');
+       results.push('Fizz');
+       results.push('Buzz');
+       results.push(number.toString());
+
+   Wstaw po jednej odpowiedniej linii w każdej gałęzi instrukcji if...else. Nie wpisuj wszystkich czterech linii naraz w jednym miejscu. Metoda push dodaje wartość na koniec tablicy. Nie wypisuj jeszcze wyników wewnątrz pierwszej pętli.
+3. Po zakończeniu pierwszej pętli przejdź po tablicy results drugą pętlą for...of. Dla każdej wartości użyj console.log(result), aby wypisać ją w osobnym wierszu.
+4. Utwórz zmienną fizzBuzzCount typu number i ustaw jej początkową wartość na 0.
+5. Przejdź po results jeszcze jedną pętlą for...of. Jeśli bieżący wynik jest równy tekstowi 'FizzBuzz', zwiększ fizzBuzzCount o 1, używając fizzBuzzCount++.
+6. Po zakończeniu liczenia użyj console.log(fizzBuzzCount), aby wypisać liczbę wystąpień.
+
+Program wypisze 100 wyników, a potem dodatkową liczbę 6. W zadaniu podstawowym wypisujesz wynik od razu; w tym wariancie najpierw zbierasz wyniki metodą push, a wypisujesz je dopiero po zakończeniu pierwszej pętli.
