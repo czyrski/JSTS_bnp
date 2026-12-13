@@ -1,19 +1,22 @@
 const START_NUMBER: number = 1;
 const END_NUMBER: number = 100;
+const results: string[] = [];
 
-for (let i = START_NUMBER; i <= END_NUMBER; i++) {
-
-    if ((i % 3 === 0) && (i % 5 === 0)) {
-        console.log("FizzBuzz");
-    } 
-    else if (i % 3 === 0) {
-        console.log("Fizz");
-    } 
-    else if (i % 5 === 0) {
-        console.log("Buzz");
-    } 
-    else {
-        console.log(i.toString())
+for (let number = START_NUMBER; number <= END_NUMBER; number++) {
+    if (number % 3 === 0 && number % 5 === 0) {
+        results.push('FizzBuzz');
+    } else if (number % 3 === 0) {
+        results.push('Fizz');
+    } else if (number % 5 === 0) {
+        results.push('Buzz');
+    } else {
+        results.push(number.toString());
     }
-
 }
+
+for (const result of results) {
+    console.log(result);
+}
+
+const fizzBuzzCount: number = results.filter((result: string) => result === 'FizzBuzz').length;
+console.log(`FizzBuzz count: ${fizzBuzzCount}`);

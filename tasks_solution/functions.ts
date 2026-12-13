@@ -11,7 +11,7 @@ const difference: number = calculateDifference(ACTUAL_VALUE, EXPECTED_VALUE);
 const isNegative: boolean = checkIfNegative(difference);
 
 if (isNegative) {
-    console.log("FAIL: available balance is below the minimum.");
+    console.log('FAIL: available balance is below the minimum.');
 } else {
-    console.log("PASS: available balance meets the minimum.");
+    console.log('PASS: available balance meets the minimum.');
 }

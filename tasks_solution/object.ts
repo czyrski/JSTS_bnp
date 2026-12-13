@@ -6,7 +6,7 @@ interface TestConfig {
 }
 
 const trainingConfig: TestConfig = {
-    baseUrl: "https://banking.example.test",
+    baseUrl: 'https://banking.example.test',
     timeoutMs: 8000,
     headlessMode: true
 };
@@ -15,12 +15,12 @@ console.log(`Base URL: ${trainingConfig.baseUrl}`);
 console.log(`Timeout: ${trainingConfig.timeoutMs}ms`);
 
 if (!trainingConfig.baseUrl || trainingConfig.timeoutMs <= 0) {
-    console.log("Configuration is invalid.");
+    console.log('Configuration is invalid.');
 } else if (trainingConfig.headlessMode && trainingConfig.timeoutMs > 5000) {
-    console.log("Selected profile: long-headless.");
+    console.log('Selected profile: long-headless.');
 } else {
-    console.log("Selected profile: quick.");
+    console.log('Selected profile: quick.');
 }
 
-// Odkomentuj, aby zobaczyć błąd: brakuje wymaganych właściwości.
-// const invalidConfig: TestConfig = { baseUrl: "https://banking.example.test" };
+// Uncomment to see the TypeScript error for the missing required properties.
+// const invalidConfig: TestConfig = { baseUrl: 'https://banking.example.test' };
