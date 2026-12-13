@@ -1,37 +1,44 @@
-## Funkcje: sprawdzenie minimalnego salda
+FUNKCJE: SPRAWDZENIE MINIMALNEGO SALDA
 
-W fikcyjnym środowisku testowym sprawdzamy, czy dostępne saldo spełnia wymagane minimum. To sprawdzenie progu, a nie porównanie dwóch wartości na równość.
+Cel: poćwiczyć pisanie funkcji, przekazywanie argumentów i zwracanie wyniku.
 
-### 1. Funkcja klasyczna
+Utwórz plik TypeScript o nazwie functions.ts. Wykonaj w nim poniższe kroki.
 
-Zadeklaruj funkcję `calculateDifference`:
+W tym zadaniu sprawdzasz, czy dostępne saldo spełnia minimalny wymagany próg. Nie sprawdzasz, czy dwie liczby są sobie równe.
 
-- przyjmuje `actualValue` i `expectedValue` typu `number`;
-- zwraca `number`;
-- oblicza `actualValue - expectedValue`.
+KROK 1: NAPISZ FUNKCJĘ KLASYCZNĄ
 
-W tym zadaniu `actualValue` oznacza dostępne saldo, a `expectedValue` — minimalne wymagane saldo.
+Utwórz w pliku TypeScript funkcję o nazwie calculateDifference:
 
-### 2. Funkcja strzałkowa
+Parametry: actualValue i expectedValue. Typ obu argumentów to number.
+Wynik: wartość typu number.
+Obliczenie: actualValue - expectedValue.
 
-Zadeklaruj `checkIfNegative`:
+W tym ćwiczeniu actualValue oznacza dostępne saldo, a expectedValue oznacza wymagane minimum.
 
-- przyjmuje parametr `result` typu `number`;
-- zwraca `boolean`;
-- używa skróconej składni (implicit return);
-- zwraca `true`, gdy `result` jest mniejszy niż zero.
+KROK 2: NAPISZ FUNKCJĘ STRZAŁKOWĄ
 
-### 3. Użyj funkcji
+Utwórz stałą checkIfNegative i przypisz do niej funkcję strzałkową:
 
-1. Zdefiniuj `ACTUAL_VALUE = 15` i `EXPECTED_VALUE = 10`.
-2. Oblicz różnicę i przypisz ją do `difference`.
-3. Sprawdź, czy różnica jest ujemna, i przypisz wynik do `isNegative`.
-4. Wypisz czytelny komunikat:
-   - gdy `isNegative` jest `false`: `PASS: available balance meets the minimum.`
-   - gdy `isNegative` jest `true`: `FAIL: available balance is below the minimum.`
+Parametr: result typu number.
+Wynik: wartość typu boolean — czyli true albo false.
+Zwracana wartość: true, gdy result jest mniejszy od zera; w przeciwnym razie false.
+Składnia: użyj skróconej postaci funkcji strzałkowej, bez klamer {} i bez słowa return.
 
-Przy wartościach 15 i 10 różnica wynosi 5, więc wynik to `PASS`.
+KROK 3: WYWOŁAJ FUNKCJE I POKAŻ WYNIK
 
-### Wyzwanie dodatkowe
+1. Utwórz stałe ACTUAL_VALUE o wartości 15 i EXPECTED_VALUE o wartości 10.
+2. Wywołaj calculateDifference(ACTUAL_VALUE, EXPECTED_VALUE) i zapisz wynik w stałej difference.
+3. Przekaż difference do checkIfNegative(...) i zapisz otrzymane true albo false w stałej isNegative.
+4. Użyj instrukcji if...else, aby wybrać komunikat:
+   Przypadek 1: jeśli isNegative ma wartość false, komunikat to: 'PASS: available balance meets the minimum.'
+   Przypadek 2: jeśli isNegative ma wartość true, komunikat to: 'FAIL: available balance is below the minimum.'
+5. Użyj console.log(...), aby wypisać wybrany komunikat. Wypisz tylko jeden komunikat.
 
-Zmień dane na 10 i 10, a potem na 8 i 10. Opisz, dlaczego wynik dla równego salda przechodzi, a dla salda 8 nie przechodzi. Nie interpretuj tego ćwiczenia jako ogólnej asercji równości — sprawdzamy tu spełnienie minimum.
+Przy podanych wartościach różnica wynosi 5, więc oczekiwany komunikat to:
+
+'PASS: available balance meets the minimum.'
+
+WYZWANIE DODATKOWE
+
+Zmień wartości na 10 i 10, uruchom program i sprawdź komunikat. Następnie zmień je na 8 i 10 i uruchom program ponownie. Wyjaśnij, dlaczego saldo równe minimum przechodzi, a saldo poniżej minimum nie przechodzi.

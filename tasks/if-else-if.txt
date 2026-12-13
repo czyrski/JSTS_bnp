@@ -1,27 +1,52 @@
-## Warunki: wynik logowania w środowisku testowym
+WARUNKI: WYBÓR KOMUNIKATU
 
-Zasymuluj wybór komunikatu formularza logowania na podstawie fikcyjnych danych. Nie łącz tego ćwiczenia z prawdziwym systemem ani prawdziwymi poświadczeniami.
+Cel: poćwiczyć instrukcję if...else if...else oraz operatory || i &&.
 
-Zdefiniuj zmienne `USERNAME` i `PASSWORD` typu `string` oraz `RESULT_MESSAGE` typu `string`, początkowo ustawione na pusty tekst.
+KROK 1: PRZYGOTUJ ZMIENNE
 
-Użyj instrukcji `if...else if...else`:
+Utwórz plik TypeScript o nazwie if-else-if.ts. W nim:
 
-1. Jeśli `USERNAME` **lub** `PASSWORD` jest pusty, ustaw `RESULT_MESSAGE` na `Error: Both fields are required.`. Użyj `||`.
-2. W przeciwnym razie, jeśli `USERNAME` jest równy `demo-user` **i** `PASSWORD` jest równy `demo-pass`, ustaw `RESULT_MESSAGE` na `Login successful. Redirecting...`. Użyj `&&`.
-3. W każdym innym przypadku ustaw `RESULT_MESSAGE` na `Error: Invalid credentials.`.
+1. Utwórz zmienną USERNAME typu string i ustaw jej początkową wartość na pusty tekst: ''.
+2. Utwórz zmienną PASSWORD typu string i ustaw jej początkową wartość na pusty tekst: ''.
+3. Utwórz zmienną RESULT_MESSAGE typu string i ustaw jej początkową wartość na pusty tekst: ''.
 
-Wypisz `RESULT_MESSAGE`, ale nigdy nie wypisuj hasła.
+W przykładzie używamy wyłącznie fikcyjnych danych. Nigdy nie wypisuj hasła.
 
-### Sprawdź różne przypadki
+KROK 2: WYBIERZ KOMUNIKAT
 
-Uruchom rozwiązanie co najmniej dla trzech zestawów danych:
+Napisz instrukcję if...else if...else, która ustawi RESULT_MESSAGE:
 
-| USERNAME | PASSWORD | Oczekiwany komunikat |
-|---|---|---|
-| pusty tekst | dowolny niepusty tekst | `Error: Both fields are required.` |
-| `demo-user` | `demo-pass` | `Login successful. Redirecting...` |
-| `demo-user` | `wrong-pass` | `Error: Invalid credentials.` |
+1. Jeśli USERNAME lub PASSWORD jest pusty, ustaw tekst 'Error: Both fields are required.'. Użyj operatora ||, który oznacza OR (lub).
+2. W przeciwnym razie, jeśli USERNAME jest równy 'demo-user' i PASSWORD jest równe 'demo-pass', ustaw tekst 'Login successful. Redirecting...'. Użyj operatora &&, który oznacza AND (i).
+3. W każdym innym przypadku ustaw tekst 'Error: Invalid credentials.'.
 
-### Wyzwanie dodatkowe
+KROK 3: WYPISZ KOMUNIKAT
 
-Zastanów się, czy tekst zawierający same spacje powinien być traktowany jak puste pole. Jeśli tak, sprawdź zachowanie `trim()` i uzasadnij, gdzie w przepływie walidacji go użyć.
+Po instrukcji warunkowej wpisz poniższą linię:
+
+    console.log(RESULT_MESSAGE);
+
+Uruchom program i sprawdź, czy konsola pokazuje jeden oczekiwany komunikat.
+
+SPRAWDŹ TRZY PRZYPADKI
+
+Zmieniaj wartości USERNAME i PASSWORD, a po każdej zmianie uruchom program ponownie. Nie musisz tworzyć trzech osobnych instrukcji if.
+
+Przypadek 1:
+USERNAME ma pustą wartość ''.
+PASSWORD ma pustą wartość ''.
+Oczekiwany komunikat: 'Error: Both fields are required.'
+
+Przypadek 2:
+USERNAME ma wartość 'demo-user'.
+PASSWORD ma wartość 'demo-pass'.
+Oczekiwany komunikat: 'Login successful. Redirecting...'
+
+Przypadek 3:
+USERNAME ma wartość 'demo-user'.
+PASSWORD ma wartość 'wrong-pass'.
+Oczekiwany komunikat: 'Error: Invalid credentials.'
+
+WYZWANIE DODATKOWE
+
+Sprawdź, co zwraca metoda trim() dla tekstu zawierającego same spacje, na przykład '   '. Zastanów się, jak potraktować pole, które wygląda na wypełnione, ale zawiera wyłącznie spacje.
