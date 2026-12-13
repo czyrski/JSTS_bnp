@@ -1,24 +1,25 @@
-class TestCard {
-    cardAlias: string;
-    isActive: boolean;
+class Lamp {
+    color: string;
+    on: boolean;
 
-    constructor(cardAlias: string) {
-        this.cardAlias = cardAlias;
-        this.isActive = false;
+    constructor(color: string) {
+        this.color = color;
+        this.on = false;
     }
 
-    toggleActivation(): void {
-        this.isActive = !this.isActive;
+    toggleSwitch(): void {
+        this.on = !this.on;
     }
 
-    getStatus(): string {
-        return this.isActive ? 'The card is active.' : 'The card is inactive.';
+    getState(): string {
+        return this.on ? 'The lamp is on.' : 'The lamp is off.';
     }
 }
 
-const testCard = new TestCard('training-card-01');
-console.log(testCard.getStatus());
-testCard.toggleActivation();
-console.log(testCard.getStatus());
-testCard.toggleActivation();
-console.log(testCard.getStatus());
+const lamp = new Lamp('blue');
+console.log(lamp.color);
+console.log(lamp.getState());
+lamp.toggleSwitch();
+console.log(lamp.getState());
+lamp.toggleSwitch();
+console.log(lamp.getState());
