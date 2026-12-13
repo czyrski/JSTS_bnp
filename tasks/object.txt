@@ -49,4 +49,25 @@ Przy podanych wyżej wartościach oczekiwany profil to 'Selected profile: long-h
 
 WYZWANIE DODATKOWE
 
-Utwórz drugi obiekt typu TestConfig, ale pomiń wymaganą właściwość timeoutMs. Sprawdź, jaki błąd TypeScript pokazuje w edytorze. Następnie popraw obiekt, aby zniknął błąd.
+W tym ćwiczeniu celowo utworzysz niekompletny obiekt, aby zobaczyć, jak TypeScript pomaga znaleźć brakujące dane.
+
+1. Pod definicją poprawnego obiektu trainingConfig utwórz drugi obiekt typu TestConfig o nazwie invalidConfig. Wpisz:
+
+       const invalidConfig: TestConfig = {
+           baseUrl: 'https://banking.example.test',
+           headlessMode: true
+       };
+
+   Zauważ, że nie ma tu właściwości timeoutMs.
+2. Sprawdź błąd, który edytor TypeScript pokazuje przy tym obiekcie. Powinien informować, że brakuje wymaganej właściwości timeoutMs.
+3. Dodaj do invalidConfig właściwość timeoutMs o wartości 8000. Po poprawce cały obiekt powinien wyglądać tak:
+
+       const invalidConfig: TestConfig = {
+           baseUrl: 'https://banking.example.test',
+           timeoutMs: 8000,
+           headlessMode: true
+       };
+
+   Zauważ przecinek po wartości 8000, który oddziela właściwości obiektu. Błąd dotyczący brakującego pola powinien zniknąć.
+
+Jeśli sprawdzasz program przez kompilację, najpierw zauważ błąd, a potem popraw obiekt. Nie zostawiaj niekompletnego invalidConfig w kodzie, który ma się kompilować.

@@ -49,4 +49,21 @@ Oczekiwany komunikat: 'Error: Invalid credentials.'
 
 WYZWANIE DODATKOWE
 
-Sprawdź, co zwraca metoda trim() dla tekstu zawierającego same spacje, na przykład '   '. Zastanów się, jak potraktować pole, które wygląda na wypełnione, ale zawiera wyłącznie spacje.
+Metoda trim() usuwa spacje z początku i końca tekstu. Użyj poniższych dwóch linii, aby sprawdzić, co zwraca dla tekstu zawierającego same spacje:
+
+    const textWithSpaces: string = '   ';
+    console.log(textWithSpaces.trim() === '');
+
+Uruchom program. Konsola powinna wypisać true, ponieważ po usunięciu spacji tekst jest pusty.
+
+Teraz sprawdź to w warunku logowania:
+
+1. Ustaw USERNAME na '   ' i PASSWORD na 'demo-pass'.
+2. Zmień warunek sprawdzający brak danych na poniższy:
+
+       if (USERNAME.trim() === '' || PASSWORD.trim() === '') {
+
+   Metoda trim() usuwa spacje z początku i końca tekstu przed porównaniem.
+3. Uruchom program. Oczekiwany komunikat to 'Error: Both fields are required.'.
+
+Sprawdź też, że zwykły przypadek poprawnego logowania nadal działa po ustawieniu USERNAME na 'demo-user' i PASSWORD na 'demo-pass'.

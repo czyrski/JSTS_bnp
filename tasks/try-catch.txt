@@ -38,10 +38,17 @@ KROK 3: OBSŁUŻ KLIKNIĘCIE
 
 SPRAWDŹ DWA PRZYPADKI
 
-Najpierw uruchom program z selektorem '#missing-confirm-button'. Oczekujesz komunikatu błędu, komunikatu z bloku finally i na końcu:
+Przypadek 1 — oczekiwany błąd:
 
-    'PASS: expected error was observed.'
+1. Ustaw TARGET_SELECTOR na '#missing-confirm-button'.
+2. Uruchom program.
+3. Sprawdź, że program wypisał komunikat błędu, komunikat z bloku finally i na końcu 'PASS: expected error was observed.'.
 
-Następnie zmień TARGET_SELECTOR na '#confirm-transfer' i uruchom program ponownie. Funkcja pomocnicza nie zgłosi wtedy błędu, więc program ma zgłosić nowy błąd informujący, że oczekiwany błąd nie wystąpił.
+Przypadek 2 — oczekiwany błąd nie występuje:
+
+1. Zmień TARGET_SELECTOR na '#confirm-transfer'.
+2. Uruchom program ponownie.
+3. Funkcja pomocnicza nie zgłosi błędu i wypisze 'Element clicked successfully: #confirm-transfer'.
+4. Zmienna expectedErrorObserved pozostanie false. Po wykonaniu bloku finally program zgłosi nowy błąd, bo oczekiwany błąd nie wystąpił. To zachowanie jest prawidłowe dla tego sprawdzenia.
 
 Ważne: w prawdziwym teście brak wymaganego przycisku zwykle oznacza niepowodzenie testu. Tutaj celowo ćwiczymy scenariusz, w którym konkretny błąd jest oczekiwany.

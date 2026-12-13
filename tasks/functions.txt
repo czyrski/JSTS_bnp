@@ -41,4 +41,14 @@ Przy podanych wartościach różnica wynosi 5, więc oczekiwany komunikat to:
 
 WYZWANIE DODATKOWE
 
-Zmień wartości na 10 i 10, uruchom program i sprawdź komunikat. Następnie zmień je na 8 i 10 i uruchom program ponownie. Wyjaśnij, dlaczego saldo równe minimum przechodzi, a saldo poniżej minimum nie przechodzi.
+Sprawdź, jak program zachowuje się dla salda równego minimum i dla salda poniżej minimum. Nie zmieniaj funkcji ani instrukcji if...else — zmieniaj tylko wartości stałych ACTUAL_VALUE i EXPECTED_VALUE, a po każdej zmianie uruchom program ponownie.
+
+Próba 1:
+Ustaw ACTUAL_VALUE na 10, a EXPECTED_VALUE na 10.
+Uruchom program. Oczekiwany komunikat: 'PASS: available balance meets the minimum.'.
+
+Próba 2:
+Ustaw ACTUAL_VALUE na 8, a EXPECTED_VALUE na 10.
+Uruchom program ponownie. Oczekiwany komunikat: 'FAIL: available balance is below the minimum.'.
+
+Wyjaśnij własnymi słowami, dlaczego saldo równe minimum przechodzi, a saldo mniejsze od minimum nie przechodzi. Różnica dla próby 1 wynosi 0, a dla próby 2 wynosi -2.
